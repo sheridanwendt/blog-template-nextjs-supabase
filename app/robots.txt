@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /podcast-invite
+Disallow: /pre-podcast-call
+
+Sitemap: https://advantagelabs.ai/sitemap.xml

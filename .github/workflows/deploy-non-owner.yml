@@ -1,0 +1,73 @@
+name: Deploy on Non-Owner Push
+
+on:
+  push:
+    branches-ignore:
+      - main # Excludes main branch, runs on all others
+
+  workflow_dispatch: # Allows manual trigger from GitHub UI
+    inputs:
+      branch:
+        description: "Branch to deploy (leave empty to use current branch)"
+        required: false
+        default: ""
+      reason:
+        description: "Reason for manual deployment"
+        required: false
+        default: "Manual deployment trigger"
+
+jobs:
+  check-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Get repository owner
+        id: get-owner
+        run: |
+          OWNER=$(echo "${{ github.repository }}" | cut -d'/' -f1)
+          echo "owner=$OWNER" >> $GITHUB_OUTPUT
+          echo "Repository owner: $OWNER"
+
+      - name: Check if pusher is owner
+        id: check-pusher
+        run: |
+          PUSHER="${{ github.actor }}"
+          OWNER="${{ steps.get-owner.outputs.owner }}"
+          echo "Pusher: $PUSHER"
+          echo "Owner: $OWNER"
+
+          if [ "$PUSHER" != "$OWNER" ]; then
+            echo "is_non_owner=true" >> $GITHUB_OUTPUT
+            echo "✅ Push is from non-owner ($PUSHER). Will trigger deployment."
+          else
+            echo "is_non_owner=false" >> $GITHUB_OUTPUT
+            echo "❌ Push is from owner ($PUSHER). Skipping deployment."
+          fi
+
+      - name: Configure Git
+        if: steps.check-pusher.outputs.is_non_owner == 'true'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+
+      - name: Create empty commit and trigger deployment
+        if: steps.check-pusher.outputs.is_non_owner == 'true'
+        run: |
+          git commit --allow-empty -m "Deploy: Triggered by push from ${{ github.actor }} [skip ci]"
+          git push origin ${{ github.ref_name }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Deployment triggered
+        if: steps.check-pusher.outputs.is_non_owner == 'true'
+        run: |
+          echo "🚀 Deployment commit created successfully"
+          echo "Triggered by: ${{ github.actor }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Commit SHA: $(git rev-parse HEAD)"
