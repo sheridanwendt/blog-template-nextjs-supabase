@@ -30,16 +30,16 @@ export default function BlogPagination({
       {currentPage > 1 ? (
         <Link
           href={buildHref(currentPage - 1)}
-          className="p-3 bg-linear-to-br from-brand-primary/10 to-transparent backdrop-blur-sm rounded-lg border border-brand-primary/30 hover:border-brand-primary/50 transition-all"
+          className="p-3 bg-white rounded-lg border border-gray-200 hover:border-brand-primary/50 hover:shadow-md transition-all"
         >
-          <ChevronLeft className="w-6 h-6 text-white" />
+          <ChevronLeft className="w-6 h-6 text-brand-secondary" />
         </Link>
       ) : (
         <button
           disabled
-          className="p-3 opacity-30 cursor-not-allowed border border-white/10 rounded-lg"
+          className="p-3 opacity-30 cursor-not-allowed border border-gray-200 rounded-lg"
         >
-          <ChevronLeft className="w-6 h-6 text-white" />
+          <ChevronLeft className="w-6 h-6 text-brand-text-secondary" />
         </button>
       )}
 
@@ -54,8 +54,8 @@ export default function BlogPagination({
               href={buildHref(page)}
               className={`w-10 h-10 flex items-center justify-center rounded-lg font-semibold transition-all ${
                 isActive
-                  ? "bg-linear-to-r from-brand-primary to-brand-secondary text-black shadow-[0_0_15px_rgba(0,170,255,0.5)]"
-                  : "bg-white/5 text-white hover:bg-brand-primary/10 border border-brand-primary/30"
+                  ? "bg-brand-primary text-white shadow-lg"
+                  : "bg-white text-brand-secondary hover:bg-gray-50 border border-gray-200"
               }`}
             >
               {page}
@@ -68,16 +68,16 @@ export default function BlogPagination({
       {currentPage < totalPages ? (
         <Link
           href={buildHref(currentPage + 1)}
-          className="p-3 bg-linear-to-br from-brand-primary/10 to-transparent backdrop-blur-sm rounded-lg border border-brand-primary/30 hover:border-brand-primary/50 transition-all"
+          className="p-3 bg-white rounded-lg border border-gray-200 hover:border-brand-primary/50 hover:shadow-md transition-all"
         >
-          <ChevronRight className="w-6 h-6 text-white" />
+          <ChevronRight className="w-6 h-6 text-brand-secondary" />
         </Link>
       ) : (
         <button
           disabled
-          className="p-3 opacity-30 cursor-not-allowed border border-white/10 rounded-lg"
+          className="p-3 opacity-30 cursor-not-allowed border border-gray-200 rounded-lg"
         >
-          <ChevronRight className="w-6 h-6 text-white" />
+          <ChevronRight className="w-6 h-6 text-brand-text-secondary" />
         </button>
       )}
     </div>

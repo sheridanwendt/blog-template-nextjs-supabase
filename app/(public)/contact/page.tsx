@@ -1,8 +1,7 @@
 export function generateMetadata() {
-  const title = "Contact - Advantage Labs AI";
+  const title = "Contact - The Assure Group";
   const description =
-    "Contact Advantage Labs AI for any questions or inquiries.";
-  const imageUrl = `/api/og?headline=Contact - Advantage Labs AI&subheadline=Contact Advantage Labs AI for any questions or inquiries.`;
+    "Contact The Assure Group for any questions or inquiries.";
 
   return {
     title,
@@ -11,74 +10,122 @@ export function generateMetadata() {
     openGraph: {
       title,
       description,
-      url: `https://advantagelabs.ai/contact`,
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
       locale: "en_US",
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      site: "@AdvantageAILabs",
-      creator: "@AdvantageAILabs",
       title,
       description,
-      images: [imageUrl],
     },
   };
 }
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-white">
       <main className="relative pt-32 pb-20 px-4">
-        {/* Background effects */}
-        <div className="absolute inset-0">
-          <div className="absolute top-1/4 left-1/4 size-56 sm:size-96 bg-brand-primary rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-pulse" />
-          <div className="absolute bottom-1/4 right-1/4 size-56 sm:size-96 bg-brand-secondary rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-pulse-slow" />
-        </div>
-
-        <div className="absolute inset-0 bg-gradient-radial from-transparent via-black/50 to-black" />
-        <div className="absolute inset-0 opacity-30">
-          <div className="grid-pattern" />
-        </div>
-
-        <div className="relative max-w-5xl mx-auto">
+        <div className="relative max-w-3xl mx-auto">
           {/* Header */}
-          <div className="text-center mb-16">
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6">
-              <span className="gradient-text-cyan-green animate-gradient">
-                Contact Us
+          <div className="text-center mb-12">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-brand-secondary mb-6">
+              Contact{" "}
+              <span className="text-brand-primary">
+                Us
               </span>
             </h1>
 
-            <p className="text-xl md:text-2xl text-gray-300 leading-relaxed max-w-3xl mx-auto">
-              Have any questions or inquiries? Contact us below.
+            <p className="text-xl text-brand-text-secondary leading-relaxed max-w-2xl mx-auto">
+              Have any questions or inquiries? We would love to hear from you. Fill out the form below and we will get back to you as soon as possible.
             </p>
           </div>
 
-          {/* Form */}
-          <div className="bg-linear-to-br from-brand-primary/5 to-brand-secondary/5 backdrop-blur-sm rounded-xl md:rounded-2xl border border-brand-primary/30 p-2 md:p-8 lg:p-12 glow-cyan shadow-2xl">
-            <div className="bg-black/40 backdrop-blur-sm rounded-lg md:rounded-xl p-2 md:p-4 border border-brand-primary/20">
-              <iframe
-                src="https://api.advantagelabs.ai/widget/form/hVGWqHqVprbBF0tdusgk"
-                style={{
-                  width: "100%",
-                  border: "none",
-                  overflow: "hidden",
-                  minHeight: "740px",
-                }}
-                scrolling="auto"
-                id="rAiSoGPRao7QaTF05eGu_1763091161440"
-                title="Contact Us"
-              />
-            </div>
+          {/* Contact Form */}
+          <div className="bg-gray-50 rounded-2xl border border-gray-200 p-8 md:p-12">
+            <form className="space-y-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label htmlFor="firstName" className="block text-sm font-medium text-brand-secondary mb-2">
+                    First Name
+                  </label>
+                  <input
+                    type="text"
+                    id="firstName"
+                    name="firstName"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all"
+                    placeholder="John"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="lastName" className="block text-sm font-medium text-brand-secondary mb-2">
+                    Last Name
+                  </label>
+                  <input
+                    type="text"
+                    id="lastName"
+                    name="lastName"
+                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all"
+                    placeholder="Doe"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="email" className="block text-sm font-medium text-brand-secondary mb-2">
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all"
+                  placeholder="john@example.com"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="phone" className="block text-sm font-medium text-brand-secondary mb-2">
+                  Phone Number (Optional)
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all"
+                  placeholder="+1 (555) 000-0000"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="message" className="block text-sm font-medium text-brand-secondary mb-2">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={5}
+                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition-all resize-none"
+                  placeholder="How can we help you?"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full px-8 py-4 bg-brand-primary text-white rounded-lg font-bold text-lg hover:bg-brand-primary/90 transition-all duration-300"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+
+          {/* Additional Contact Info */}
+          <div className="mt-12 text-center">
+            <p className="text-brand-text-secondary">
+              You can also reach us directly at{" "}
+              <a href="mailto:contact@theassuregroup.com" className="text-brand-primary hover:underline">
+                contact@theassuregroup.com
+              </a>
+            </p>
           </div>
         </div>
       </main>

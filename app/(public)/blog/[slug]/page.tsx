@@ -42,15 +42,12 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${article.title} | Advantage Labs AI Blog`;
+  const title = `${article.title} | The Assure Group Blog`;
   const description =
     article.meta_description ||
     (article.html_content
       ? article.html_content.replace(/<[^>]*>/g, "").substring(0, 160)
       : "");
-  const imageUrl = `/api/og?headline=${encodeURIComponent(
-    article.title || ""
-  )}&subheadline=${encodeURIComponent(description || "")}`;
 
   return {
     title,
@@ -62,28 +59,15 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      url: `https://advantagelabs.ai/blog/${slug}`,
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
-
       locale: "en_US",
       type: "article",
       publishedTime: article.created_at!,
-      authors: ["Advantage Labs AI"],
+      authors: ["The Assure Group"],
     },
     twitter: {
       card: "summary_large_image",
-      site: "@AdvantageAILabs",
-      creator: "@AdvantageAILabs",
       title,
       description,
-      images: [imageUrl],
     },
   };
 }
@@ -111,19 +95,13 @@ export default async function BlogPostPage({ params }: PageProps) {
       }).format(publishedDate)
     : null;
   return (
-    <div className="min-h-screen bg-black overflow-hidden">
+    <div className="min-h-screen bg-white overflow-hidden">
       <article className="relative py-32 px-4">
-        {/* Background Elements */}
-        <div className="absolute inset-0 opacity-20">
-          <div className="grid-pattern"></div>
-        </div>
-        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-[600px] h-[600px] bg-brand-primary rounded-full mix-blend-screen filter blur-3xl opacity-10"></div>
-
         <div className="relative app-container">
           {/* Back Button */}
           <Link
             href="/blog"
-            className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8 w-fit"
+            className="flex items-center gap-2 text-brand-text-secondary hover:text-brand-primary transition-colors mb-8 w-fit"
           >
             <ArrowLeft className="w-5 h-5" />
             Back to Blog
@@ -133,9 +111,9 @@ export default async function BlogPostPage({ params }: PageProps) {
             <div className="flex-1 max-w-4xl">
               {/* Header Section */}
               <div className="mb-8">
-                <div className="flex items-center gap-6 text-sm text-gray-400 mb-6">
+                <div className="flex items-center gap-6 text-sm text-brand-text-secondary mb-6">
                   <div className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4" />
+                    <Calendar className="w-4 h-4 text-brand-primary" />
                     <span>
                       {formattedPublishedDate && formattedPublishedDate}
                     </span>
@@ -143,7 +121,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
                   <Link
                     href={`/author/${article?.authors?.author_slug}`}
-                    className="flex items-center gap-2"
+                    className="flex items-center gap-2 hover:text-brand-primary transition-colors"
                   >
                     {article?.authors?.image_url ? (
                       <img
@@ -154,17 +132,17 @@ export default async function BlogPostPage({ params }: PageProps) {
                     ) : (
                       <User className="size-4" />
                     )}
-                    <span>{article?.authors?.name || "Advantage Labs AI"}</span>
+                    <span>{article?.authors?.name || "The Assure Group"}</span>
                   </Link>
                 </div>
 
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+                <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-brand-secondary mb-6 leading-tight">
                   {article.title}
                 </h1>
 
                 {article.primary_keyword && (
-                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-linear-to-r from-brand-primary/20 to-brand-secondary/20 rounded-full border border-brand-primary/50">
-                    <span className="text-brand-secondary font-semibold text-sm capitalize">
+                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-brand-primary/10 rounded-full border border-brand-primary/30">
+                    <span className="text-brand-primary font-semibold text-sm capitalize">
                       {article.primary_keyword}
                     </span>
                   </div>
@@ -176,20 +154,20 @@ export default async function BlogPostPage({ params }: PageProps) {
 
               {/* FAQs Section */}
               {parsedPaas.length > 0 && (
-                <section className="mt-16 p-8 bg-linear-to-br from-brand-primary/5 to-brand-secondary/5 backdrop-blur-sm rounded-2xl border border-brand-primary/30">
-                  <h2 className="text-3xl font-bold text-white mb-8 gradient-text-cyan-green">
+                <section className="mt-16 p-8 bg-gray-50 rounded-2xl border border-gray-200">
+                  <h2 className="text-3xl font-bold text-brand-secondary mb-8">
                     Frequently Asked Questions
                   </h2>
                   <div className="space-y-6">
                     {parsedPaas.map((item, index) => (
                       <div
                         key={index}
-                        className="border-b border-brand-primary/20 pb-6 last:border-0 last:pb-0"
+                        className="border-b border-gray-200 pb-6 last:border-0 last:pb-0"
                       >
-                        <h3 className="text-xl font-semibold text-white mb-3">
+                        <h3 className="text-xl font-semibold text-brand-secondary mb-3">
                           {item.question}
                         </h3>
-                        <p className="text-gray-300 leading-relaxed">
+                        <p className="text-brand-text-secondary leading-relaxed">
                           {item.answer}
                         </p>
                       </div>
@@ -200,22 +178,21 @@ export default async function BlogPostPage({ params }: PageProps) {
 
               {/* CTA Section */}
               {article.cta && (
-                <div className="mt-16 p-8 bg-linear-to-r from-brand-primary/10 to-brand-secondary/10 backdrop-blur-sm rounded-2xl border border-brand-primary/50 text-center">
-                  <p className="text-2xl font-bold text-white mb-6">
+                <div className="mt-16 p-8 bg-brand-primary/10 rounded-2xl border border-brand-primary/30 text-center">
+                  <p className="text-2xl font-bold text-brand-secondary mb-6">
                     {article?.cta}
                   </p>
                   <Link
-                    href="/strategy-session"
-                    className="inline-block px-8 py-4 bg-linear-to-r from-brand-primary to-brand-secondary text-black rounded-lg font-bold text-lg shadow-xl shadow-brand-primary/30 hover:shadow-brand-primary/50 transition-all duration-300 hover:scale-105"
+                    href="/contact"
+                    className="inline-block px-8 py-4 bg-brand-primary text-white rounded-lg font-bold text-lg hover:bg-brand-primary/90 transition-all duration-300"
                   >
-                    Book a Strategy Session
+                    Contact Us
                   </Link>
                 </div>
               )}
             </div>
 
             {/* Table of Contents Sidebar */}
-            {/* Make sure your TableOfContents component accepts outline prop */}
             <div className="hidden lg:block w-80 shrink-0">
               <div className="sticky top-32">
                 <TableOfContents outline={processedOutline} />

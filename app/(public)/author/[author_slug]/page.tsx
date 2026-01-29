@@ -44,14 +44,10 @@ export async function generateMetadata({
     };
   }
 
-  const title = `${author.name || "Author"} | Advantage Labs AI`;
+  const title = `${author.name || "Author"} | The Assure Group`;
   const description =
     author.bio ||
-    `Read articles by ${author.name || "this author"} on Advantage Labs AI.`;
-
-  const imageUrl = `/api/og?headline=${encodeURIComponent(
-    author.name || "Author"
-  )}&subheadline=${encodeURIComponent(description || "")}`;
+    `Read articles by ${author.name || "this author"} on The Assure Group.`;
 
   return {
     title,
@@ -59,25 +55,13 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      url: `https://advantagelabs.ai/author/${author_slug}`,
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
       locale: "en_US",
       type: "profile",
     },
     twitter: {
       card: "summary_large_image",
-      site: "@AdvantageAILabs",
-      creator: "@AdvantageAILabs",
       title,
       description,
-      images: [imageUrl],
     },
   };
 }
@@ -108,26 +92,20 @@ export default async function AuthorPage({ params }: PageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-black overflow-hidden">
+    <div className="min-h-screen bg-white overflow-hidden">
       <div className="relative py-32 px-4">
-        {/* Background Elements */}
-        <div className="absolute inset-0 opacity-20">
-          <div className="grid-pattern"></div>
-        </div>
-        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-[600px] h-[600px] bg-brand-primary rounded-full mix-blend-screen filter blur-3xl opacity-10"></div>
-
         <div className="relative app-container max-w-6xl mx-auto">
           {/* Back Button */}
           <Link
             href="/blog"
-            className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8 w-fit"
+            className="flex items-center gap-2 text-brand-text-secondary hover:text-brand-primary transition-colors mb-8 w-fit"
           >
             <ArrowLeft className="w-5 h-5" />
             Back to Blog
           </Link>
 
           {/* Author Profile Card */}
-          <div className="bg-linear-to-br from-brand-primary/5 to-brand-secondary/5 backdrop-blur-sm rounded-2xl border border-brand-primary/30 p-8 mb-12">
+          <div className="bg-gray-50 rounded-2xl border border-gray-200 p-8 mb-12">
             <div className="flex flex-col md:flex-row md:gap-8 gap-4">
               {/* Profile Picture */}
               <div className="flex-shrink-0">
@@ -147,13 +125,9 @@ export default async function AuthorPage({ params }: PageProps) {
               {/* Author Info */}
               <div className="flex-1">
                 <div className="flex flex-wrap items-center gap-4 mb-4">
-                  <h1 className="text-3xl md:text-5xl font-bold text-white">
+                  <h1 className="text-3xl md:text-5xl font-bold text-brand-secondary">
                     {author.name || "Author"}
                   </h1>
-                  {/* Host Badge - You can make this conditional based on author data */}
-                  {/* <span className="inline-flex items-center px-4 py-1 bg-brand-primary text-white rounded-full text-sm font-semibold">
-                    Host
-                  </span> */}
                 </div>
 
                 {/* Social Links */}
@@ -164,7 +138,7 @@ export default async function AuthorPage({ params }: PageProps) {
                         href={socialLinks.twitter}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-gray-400 hover:text-brand-primary transition-colors"
+                        className="text-brand-text-secondary hover:text-brand-primary transition-colors"
                         aria-label="Twitter"
                       >
                         <svg
@@ -181,7 +155,7 @@ export default async function AuthorPage({ params }: PageProps) {
                         href={socialLinks.linkedin}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-gray-400 hover:text-brand-primary transition-colors"
+                        className="text-brand-text-secondary hover:text-brand-primary transition-colors"
                         aria-label="LinkedIn"
                       >
                         <svg
@@ -198,7 +172,7 @@ export default async function AuthorPage({ params }: PageProps) {
                         href={socialLinks.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-gray-400 hover:text-brand-primary transition-colors"
+                        className="text-brand-text-secondary hover:text-brand-primary transition-colors"
                         aria-label="GitHub"
                       >
                         <svg
@@ -219,7 +193,7 @@ export default async function AuthorPage({ params }: PageProps) {
                         href={socialLinks.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-gray-400 hover:text-brand-primary transition-colors"
+                        className="text-brand-text-secondary hover:text-brand-primary transition-colors"
                         aria-label="Website"
                       >
                         <Globe className="w-5 h-5" />
@@ -230,7 +204,7 @@ export default async function AuthorPage({ params }: PageProps) {
                         href={author.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-gray-400 hover:text-brand-primary transition-colors"
+                        className="text-brand-text-secondary hover:text-brand-primary transition-colors"
                         aria-label="Website"
                       >
                         <LinkIcon className="w-5 h-5" />
@@ -241,8 +215,8 @@ export default async function AuthorPage({ params }: PageProps) {
 
                 {/* Bio */}
                 {author.bio && (
-                  <div className="border-t border-brand-primary/20 pt-6">
-                    <p className="text-gray-300 leading-relaxed text-lg">
+                  <div className="border-t border-gray-200 pt-6">
+                    <p className="text-brand-text-secondary leading-relaxed text-lg">
                       {author.bio}
                     </p>
                   </div>
@@ -254,7 +228,7 @@ export default async function AuthorPage({ params }: PageProps) {
           {/* Author's Articles */}
           {author.articles && author.articles.length > 0 && (
             <div>
-              <h2 className="text-3xl font-bold text-white mb-8">
+              <h2 className="text-3xl font-bold text-brand-secondary mb-8">
                 Articles by {author.name || "this author"}
               </h2>
               <div className="space-y-6">
@@ -269,9 +243,9 @@ export default async function AuthorPage({ params }: PageProps) {
                       href={`/blog/${article.slug}`}
                       className="block group"
                     >
-                      <article className="p-6 bg-linear-to-br from-brand-primary/5 to-brand-secondary/5 backdrop-blur-sm rounded-2xl border border-brand-primary/30 hover:border-brand-primary/50 transition-all duration-300">
+                      <article className="p-6 bg-white rounded-xl border border-gray-200 hover:border-brand-primary/50 hover:shadow-lg transition-all duration-300">
                         <div className="flex items-center gap-4 mb-3">
-                          <div className="flex items-center gap-2 text-sm text-gray-400">
+                          <div className="flex items-center gap-2 text-sm text-brand-text-secondary">
                             <Calendar className="w-4 h-4 text-brand-primary" />
                             <time>
                               {dateObj
@@ -281,17 +255,17 @@ export default async function AuthorPage({ params }: PageProps) {
                           </div>
                         </div>
 
-                        <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-brand-primary transition-colors">
+                        <h3 className="text-2xl font-bold text-brand-secondary mb-2 group-hover:text-brand-primary transition-colors">
                           {article.title}
                         </h3>
 
                         {article.meta_description && (
-                          <p className="text-gray-400 mb-4 line-clamp-2 leading-relaxed">
+                          <p className="text-brand-text-secondary mb-4 line-clamp-2 leading-relaxed">
                             {article.meta_description}
                           </p>
                         )}
 
-                        <div className="flex items-center gap-2 text-brand-secondary font-semibold group-hover:gap-3 transition-all">
+                        <div className="flex items-center gap-2 text-brand-primary font-semibold group-hover:gap-3 transition-all">
                           Read Article
                           <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                         </div>
@@ -305,7 +279,7 @@ export default async function AuthorPage({ params }: PageProps) {
 
           {(!author.articles || author.articles.length === 0) && (
             <div className="text-center py-12">
-              <p className="text-xl text-gray-400">
+              <p className="text-xl text-brand-text-secondary">
                 No articles published yet by {author.name || "this author"}.
               </p>
             </div>

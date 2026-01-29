@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { Calendar, ArrowRight } from "lucide-react";
 import { getBlogArticles } from "@/server/blogs";
 import BlogPagination from "@/components/pagination";
-import BlogsSearch from "@/components/blogs-search-bar";
 import BlogSearchSec from "@/components/blog-search-section";
 import { BlogArticle } from "@/types";
 
@@ -19,10 +18,9 @@ export async function generateMetadata({
   const { pageNo } = await params;
   const page = parseInt(pageNo ?? 1);
 
-  const title = `Blog - Advantage Labs AI`;
+  const title = `Blog - The Assure Group`;
   const description =
-    "Explore expert insights on AI automation, business transformation, and cutting-edge AI solutions.";
-  const imageUrl = `/api/og?headline=Blog - Advantage Labs AI&subheadline=Explore expert insights on AI automation, business transformation, and cutting-edge AI solutions.`;
+    "Explore insights and articles from The Assure Group.";
 
   return {
     title,
@@ -30,26 +28,13 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      url: `https://advantagelabs.ai/blog`,
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
-
       locale: "en_US",
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      site: "@AdvantageAILabs",
-      creator: "@AdvantageAILabs",
       title,
       description,
-      images: [imageUrl],
     },
     alternates: {
       canonical: `/blog/page/${page}`,
@@ -71,10 +56,10 @@ export default async function BlogPage({ params, searchParams }: PageProps) {
   } = await getBlogArticles(page, category);
   if (!success) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="text-center text-white">
-          <h1 className="text-2xl font-bold mb-2">Error Loading Content</h1>
-          <p className="text-gray-400">{message}</p>
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold mb-2 text-brand-secondary">Error Loading Content</h1>
+          <p className="text-brand-text-secondary">{message}</p>
         </div>
       </div>
     );
@@ -92,50 +77,34 @@ export default async function BlogPage({ params, searchParams }: PageProps) {
   };
 
   return (
-    <div className="relative min-h-screen bg-black">
-      {/* Background Elements */}
-      <section className="absolute z-0 inset-x-0 min-h-[50vh] flex items-center justify-center  px-4 pt-32 pb-20 opacity-70">
-        <div className="absolute inset-0">
-          <div className="absolute top-1/4 left-1/4 size-56 sm:size-96 bg-brand-primary rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-pulse"></div>
-          <div className="absolute bottom-1/4 right-1/4 size-56 sm:size-96 bg-brand-secondary rounded-full mix-blend-screen filter blur-3xl opacity-20 animate-pulse-slow"></div>
-        </div>
-
-        <div className="absolute inset-0 bg-gradient-radial from-transparent via-black/50 to-black"></div>
-        <div className="absolute inset-0 opacity-30 grid-pattern"></div>
-      </section>
-      {/* End Background Elements */}
+    <div className="relative min-h-screen bg-white">
       {/* HERO SECTION */}
-      <section className="relative z- min-h-[50vh] flex flex-col items-center justify-center px-4 pt-32 pb-20 gap-10">
+      <section className="relative min-h-[40vh] flex flex-col items-center justify-center px-4 pt-32 pb-16 bg-gradient-to-b from-gray-50 to-white">
         <div className="relative max-w-4xl mx-auto text-center z-10">
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-            The{" "}
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-brand-primary to-brand-secondary">
-              AI{" "}
-            </span>
-            Advantage{" "}
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-brand-primary to-brand-secondary">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-brand-secondary mb-6 leading-tight">
+            Our{" "}
+            <span className="text-brand-primary">
               Blog
             </span>
           </h1>
-          <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            Expert insights on AI automation, business transformation, and the
-            future of intelligent systems
+          <p className="text-xl md:text-2xl text-brand-text-secondary max-w-3xl mx-auto leading-relaxed">
+            Insights, articles, and updates from The Assure Group
           </p>
         </div>
-        <BlogSearchSec category={category} />
+        <div className="mt-8">
+          <BlogSearchSec category={category} />
+        </div>
       </section>
 
       {/* LIST SECTION */}
       <section className="relative pb-20 px-4 z-10">
-        <div className="absolute inset-0 opacity-20 grid-pattern"></div>
-
         <div className="relative max-w-5xl mx-auto">
           {articles.length === 0 ? (
             <div className="text-center py-20">
-              <p className="text-2xl text-gray-400">No articles found.</p>
+              <p className="text-2xl text-brand-text-secondary">No articles found.</p>
             </div>
           ) : (
-            <div className="space-y-8 mb-12">
+            <div className="space-y-6 mb-12">
               {articles.map((article) => {
                 const dateObj = article.published_date
                   ? new Date(article.published_date)
@@ -148,25 +117,25 @@ export default async function BlogPage({ params, searchParams }: PageProps) {
                     href={`/blog/${getArticleSlug(article)}`}
                     className="block group"
                   >
-                    <article className="p-8 bg-linear-to-br from-brand-primary/5 to-brand-secondary/5 backdrop-blur-sm rounded-2xl border border-brand-primary/30 hover:border-brand-primary/50 transition-all duration-300 shadow-[0_0_0_transparent] hover:shadow-[0_0_20px_rgba(0,170,255,0.15)]">
+                    <article className="p-6 md:p-8 bg-white rounded-xl border border-gray-200 hover:border-brand-primary/50 hover:shadow-lg transition-all duration-300">
                       <div className="flex items-center flex-wrap gap-4 justify-between mb-4">
                         {/* Category */}
                         <div className="flex gap-2 flex-wrap">
                           {category &&
-                            article.categories.map((category) => (
+                            article.categories.map((cat) => (
                               <div
-                                key={category}
-                                className="inline-flex items-center gap-2 px-3 py-1 bg-brand-secondary/10 rounded-full border border-brand-secondary/20"
+                                key={cat}
+                                className="inline-flex items-center gap-2 px-3 py-1 bg-brand-primary/10 rounded-full"
                               >
-                                <span className="text-brand-secondary font-medium text-xs uppercase tracking-wider">
-                                  {category}
+                                <span className="text-brand-primary font-medium text-xs uppercase tracking-wider">
+                                  {cat}
                                 </span>
                               </div>
                             ))}
                         </div>
 
                         {/* Date */}
-                        <div className="flex items-center gap-2 text-sm text-gray-400">
+                        <div className="flex items-center gap-2 text-sm text-brand-text-secondary">
                           <Calendar className="w-4 h-4 text-brand-primary" />
                           <time>
                             {dateObj
@@ -180,17 +149,17 @@ export default async function BlogPage({ params, searchParams }: PageProps) {
                         </div>
                       </div>
 
-                      <h2 className="text-3xl font-bold text-white mb-3 group-hover:text-brand-primary transition-colors">
+                      <h2 className="text-2xl md:text-3xl font-bold text-brand-secondary mb-3 group-hover:text-brand-primary transition-colors">
                         {article.title}
                       </h2>
 
                       {article.meta_description && (
-                        <p className="text-gray-400 mb-6 line-clamp-2 leading-relaxed">
+                        <p className="text-brand-text-secondary mb-6 line-clamp-2 leading-relaxed">
                           {article.meta_description}
                         </p>
                       )}
 
-                      <div className="flex items-center gap-2 text-brand-secondary font-semibold group-hover:gap-3 transition-all">
+                      <div className="flex items-center gap-2 text-brand-primary font-semibold group-hover:gap-3 transition-all">
                         Read Article
                         <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                       </div>
